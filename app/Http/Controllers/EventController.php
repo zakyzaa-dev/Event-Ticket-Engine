@@ -35,7 +35,7 @@ class EventController extends Controller
             'message' => 'Registration success',
             'registration' => [
                 'event_title' => $event->title,
-                'ticket_code' => $event->pivot->ticketCode,
+                'ticket_code' => $event->pivot->ticket_code,
                 'joined' => $event->pivot->created_at,
             ]
         ], 201);

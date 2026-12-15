@@ -102,9 +102,9 @@ class EventService implements IEventService
         });
     }
 
-    public function search(string $keyword)
+    public function search(?string $keyword)
     {
-        $events = Event::where('title', 'like', "%{$keyword}%")->get();
-        return $events;
+        return Event::when($keyword, fn ($q) => $q->where('title', 'like', "%{$keyword}%"))
+        ->get();
     }
 }
