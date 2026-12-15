@@ -17,6 +17,7 @@ Route::prefix('v1')->group(function () {
 
     Route::controller(EventController::class)->prefix('events')->group(function () {
         Route::get('/all', 'getAllEvents');
+        Route::get('/search', 'search');
     });
 
     Route::middleware('auth:sanctum')->group(function () {

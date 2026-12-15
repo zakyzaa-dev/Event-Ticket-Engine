@@ -3,6 +3,7 @@
 namespace App\Services\Implementations;
 
 use App\Exceptions\EventException;
+use App\Http\Resources\EventResource;
 use App\Models\Event;
 use App\Models\User;
 use App\Services\Interfaces\IEventService;
@@ -99,5 +100,11 @@ class EventService implements IEventService
 
             return $user->registeredEvents()->where('event_id', $event->id)->first();
         });
+    }
+
+    public function search(string $keyword)
+    {
+        $events = Event::where('title', 'like', "%{$keyword}%")->get();
+        return $events;
     }
 }

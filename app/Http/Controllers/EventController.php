@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
-
     protected IEventService $_eventService;
 
     public function __construct(IEventService $eser)
@@ -64,6 +63,16 @@ class EventController extends Controller
             'message' => 'Success created new event',
             'event' => new EventResource($newEvent)
         ], 201);
+    }
+
+    public function search(Request $request)
+    {
+        $keyword = $request->input('q');
+        $search = $this->_eventService->search($keyword);
+        return response()->json([
+            'message' => "Success search events",
+            'event' => EventResource::collection($search),
+        ], 200);
     }
 
     /**
