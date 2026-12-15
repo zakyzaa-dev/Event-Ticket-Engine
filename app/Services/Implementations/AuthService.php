@@ -6,20 +6,40 @@ use App\Exceptions\AuthException;
 use App\Models\User;
 use App\Services\Interfaces\IAuthService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\PersonalAccessToken;
 use Override;
 
 class AuthService implements IAuthService
 {
     #[Override]
+    public function register(array $data)
+    {
+        /** @var User $newUser */
+        $newUser = User::create($data);
+        $token = $newUser->createToken('token_auth')->plainTextToken;
+
+        return [
+            'name' => $newUser->name,
+            'email' => $newUser->email,
+            'token_type' => 'Bearer',
+            'token' => $token
+        ];
+    }
+
+    #[Override]
     public function login(array $creds)
     {
-        if (!Auth::attempt($creds)){
-            throw new AuthException("Email or password incorrect");
+        $user = User::where('email', $creds['email'])->first();
+
+        if ( !$user || !Hash::check($creds['password'], $user->password)){
+            throw new AuthException(
+                message: "Email or password wrong",
+                code: 422
+            );
         }
 
         /** @var User $user */
-        $user = Auth::user();
         $token = $user->createToken('token_auth')->plainTextToken;
 
         return [

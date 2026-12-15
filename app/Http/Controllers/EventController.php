@@ -48,7 +48,6 @@ class EventController extends Controller
     public function index()
     {
         $myEvents = $this->_eventService->getAllUserEvents(Auth::user());
-
         return response()->json([
             'message'=> 'Get events success',
             'events' => EventResource::collection($myEvents),

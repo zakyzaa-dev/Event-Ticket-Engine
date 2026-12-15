@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use App\Services\Interfaces\IAuthService;
 use Illuminate\Support\Facades\Auth;
@@ -15,6 +16,15 @@ class AuthController extends Controller
     public function __construct(IAuthService $aser)
     {
         $this->_authService = $aser;
+    }
+
+    public function register(RegisterRequest $request)
+    {
+        $register = $this->_authService->register($request->validated());
+        return response()->json([
+            'message' => 'Register  success',
+            'user' => $register
+        ], 200);
     }
 
     public function login(LoginRequest $reqlog)
