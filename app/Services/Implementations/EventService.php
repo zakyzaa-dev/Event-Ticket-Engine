@@ -22,14 +22,6 @@ class EventService implements IEventService
         return $events;
     }
 
-    // Service method to get all events created by user
-    #[Override]
-    public function getAllUserEvents(User $user)
-    {
-        $myEvents = $user->createdEvents()->take(10)->with('creator')->get();
-        return $myEvents;
-    }
-
     // create new events
     #[Override]
     public function createNewEvent(User $user, array $data)

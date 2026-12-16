@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class ParticipantResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'participant_id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'registered_at' => $this->pivot?->created_at,
+            'ticket_code' => $this->pivot?->ticket_code
+        ];
+    }
+}

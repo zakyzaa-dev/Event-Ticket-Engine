@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\UserEventController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,11 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::controller(EventController::class)->prefix('events')->group(function () {
             Route::post('/{event:slug}/register', 'eventRegister');
+        });
+
+        Route::controller(UserEventController::class)->prefix('me')->group(function () {
+            Route::get('/created-events', 'createdEvents');
+            Route::get('/registered-events', 'registeredEvents');
         });
 
         Route::resource('events', EventController::class);
