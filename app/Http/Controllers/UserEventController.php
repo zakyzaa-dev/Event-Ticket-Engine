@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\EventResource;
+use App\Models\Event;
 use App\Services\Interfaces\IUserEventService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,6 +32,15 @@ class UserEventController extends Controller
         return response()->json([
             'message' => 'Success get user registered events',
             'events' => EventResource::collection($registered),
+        ], 200);
+    }
+
+    public function cancelRegistration(Request $request, Event $event)
+    {
+        $this->_userEventService->cancelRegistration(Auth::user(), $event);
+
+        return response()->json([
+            'message' => 'Event registration cancelled successfully',
         ], 200);
     }
 

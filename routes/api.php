@@ -29,6 +29,7 @@ Route::prefix('v1')->group(function () {
         Route::controller(UserEventController::class)->prefix('me')->group(function () {
             Route::get('/created-events', 'createdEvents');
             Route::get('/registered-events', 'registeredEvents');
+            Route::delete('/registered-events/{event:slug}', 'cancelRegistration');
         });
 
         Route::resource('events', EventController::class);
