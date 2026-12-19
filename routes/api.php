@@ -24,14 +24,15 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::controller(EventController::class)->prefix('events')->group(function () {
             Route::post('/{event:slug}/register', 'eventRegister');
+            Route::post('/', 'createNewEvent');
+            Route::delete('/{event:slug}', 'deleteEvents');
         });
 
         Route::controller(UserEventController::class)->prefix('me')->group(function () {
             Route::get('/created-events', 'createdEvents');
             Route::get('/registered-events', 'registeredEvents');
+            Route::get('/stats', 'stats');
             Route::delete('/registered-events/{event:slug}', 'cancelRegistration');
         });
-
-        Route::resource('events', EventController::class);
     });
 });

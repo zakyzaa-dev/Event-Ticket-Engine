@@ -30,7 +30,7 @@ class EventController extends Controller
 
     public function eventRegister(Event $event)
     {
-        $event = $this->_eventService->registerEvent(Auth::user(), $event->id);
+        $registeredEvent = $this->_eventService->registerEvent(Auth::user(), $event->id);
         return response()->json([
             'message' => 'Registration success',
             'registration' => [
@@ -41,17 +41,8 @@ class EventController extends Controller
         ], 201);
     }
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreEventRequest $request)
+    public function createNewEvent(StoreEventRequest $request)
     {
         $newEvent = $this->_eventService->createNewEvent(Auth::user(), $request->validated());
         return response()->json([
@@ -70,27 +61,12 @@ class EventController extends Controller
         ], 200);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Event $event)
+    public function deleteEvents(Event $event)
     {
-        //
-    }
+        $this->_eventService->deleteEvents(Auth::user(), $event);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Event $event)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Event $event)
-    {
-        //
+        return response()->json([
+            'message' => "Success deleted event",
+        ], 200);
     }
 }

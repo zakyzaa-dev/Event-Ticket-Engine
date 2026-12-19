@@ -48,19 +48,19 @@ class EventService implements IEventService
         return DB::transaction(function () use ($user, $eventId){
             $event = Event::where('id', $eventId)->lockForUpdate()->first();
 
-            if ($user->id === $event->creator_id){
-                throw new EventException(
-                    message: "Failed to register",
-                    reason: "You cannot register for your own event",
-                    code: 422
-                );
-            }
-
             if (!$event){
                 throw new EventException(
                     message: "Not found",
                     reason: "Can't find event",
                     code: 404
+                );
+            }
+
+            if ($user->id === $event->creator_id){
+                throw new EventException(
+                    message: "Failed to register",
+                    reason: "You cannot register for your own event",
+                    code: 422
                 );
             }
 
@@ -106,5 +106,19 @@ class EventService implements IEventService
     {
         return Event::when($keyword, fn ($q) => $q->where('title', 'like', "%{$keyword}%"))
         ->get();
+    }
+
+    #[Override]
+    public function deleteEvents(User $user, Event $event)
+    {
+        if ($user->id !== $event->creator_id) {
+            throw new EventException(
+                message: "Failed to delete event",
+                reason: "You are not the organizer of this event",
+                code: 403
+            );
+        }
+
+        $event->delete();
     }
 }

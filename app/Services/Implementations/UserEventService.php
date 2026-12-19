@@ -38,4 +38,12 @@ class UserEventService implements IUserEventService
         $user->registeredEvents()->detach($event->id);
     }
 
+    #[Override]
+    public function stats(User $user)
+    {
+        return [
+            'total_created_events' => $user->createdEvents()->count(),
+            'total_registered_events' => $user->registeredEvents()->count(),
+        ];
+    }
 }
