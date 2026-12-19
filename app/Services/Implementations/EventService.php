@@ -63,7 +63,7 @@ class EventService implements IEventService
                 throw new EventException(
                     message: "Failed to register",
                     reason: "You cannot register for your own event",
-                    code: 422
+                    code: 400
                 );
             }
 
@@ -105,7 +105,7 @@ class EventService implements IEventService
         });
 
         try {
-            Mail::to($user->email)->send(
+            Mail::to($user->email)->queue(
                 new EventRegisteredMail(
                     username: $user->name,
                     eventName: $registeredEvent->title,
