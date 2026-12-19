@@ -4,12 +4,15 @@ namespace App\Services\Implementations;
 
 use App\Exceptions\EventException;
 use App\Http\Resources\EventResource;
+use App\Mail\EventRegisteredMail;
 use App\Models\Event;
 use App\Models\User;
 use App\Services\Interfaces\IEventService;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Override;
 
 class EventService implements IEventService
@@ -45,7 +48,7 @@ class EventService implements IEventService
     #[Override]
     public function registerEvent(User $user, int $eventId)
     {
-        return DB::transaction(function () use ($user, $eventId){
+        $registeredEvent =  DB::transaction(function () use ($user, $eventId){
             $event = Event::where('id', $eventId)->lockForUpdate()->first();
 
             if (!$event){
@@ -100,6 +103,25 @@ class EventService implements IEventService
 
             return $user->registeredEvents()->where('event_id', $event->id)->first();
         });
+
+        try {
+            Mail::to($user->email)->send(
+                new EventRegisteredMail(
+                    username: $user->name,
+                    eventName: $registeredEvent->title,
+                    ticketCode: $registeredEvent->pivot->ticket_code,
+                    registeredAt: Carbon::parse($registeredEvent->pivot->registered_at)->format('Y-m-d H:i:s'),
+                )
+            );
+        } catch (\Throwable $e) {
+            Log::error('DEBUG EMAIL - Gagal terkirim', [
+                'error_class' => get_class($e),
+                'error_message' => $e->getMessage(),
+                'file' => $e->getFile() . ':' . $e->getLine(),
+            ]);
+        }
+
+        return $registeredEvent;
     }
 
     public function search(?string $keyword)

@@ -32,11 +32,11 @@ class EventController extends Controller
     {
         $registeredEvent = $this->_eventService->registerEvent(Auth::user(), $event->id);
         return response()->json([
-            'message' => 'Registration success',
+            'message' => 'Registration successful! Please check your email for details.',
             'registration' => [
-                'event_title' => $event->title,
-                'ticket_code' => $event->pivot->ticket_code,
-                'registered' => $event->pivot->created_at,
+                'event_title' => $registeredEvent->title,
+                'ticket_code' => $registeredEvent->pivot->ticket_code,
+                'registered' => $registeredEvent->pivot->created_at,
             ]
         ], 201);
     }
