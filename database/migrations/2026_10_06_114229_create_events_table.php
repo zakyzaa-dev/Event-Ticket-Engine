@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('slug');
             $table->text('description');
             $table->integer('max_capacity');
+            $table->integer('available_slots')->default(0);
             $table->json('allowed_domains');
             $table->timestamps();
         });

@@ -14,15 +14,13 @@ class EventResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $registered = $this->participants()->count();
-
         return [
             'id' => $this->id,
             'title' => $this->title,
             'slug' => $this->slug,
             'description' => $this->description,
             'max_capacity' => $this->max_capacity,
-            'available_slots' => max(0, $this->max_capacity - $registered),
+            'available_slots' => $this->available_slots,
             'creator' => new UserResource($this->whenLoaded('creator')),
             'participants' => ParticipantResource::collection($this->whenLoaded('participants')),
         ];

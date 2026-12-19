@@ -29,7 +29,15 @@ class EventService implements IEventService
     #[Override]
     public function createNewEvent(User $user, array $data)
     {
-        $createNewEvent = $user->createdEvents()->create($data);
+        $createNewEvent = $user->createdEvents()->create([
+            'title' => $data['title'],
+            'slug' => $data['slug'],
+            'description' => $data['description'],
+            'max_capacity' => $data['max_capacity'],
+            'available_slots' => $data['max_capacity'],
+            'allowed_domains' => $data['allowed_domains']
+        ]);
+
         Log::info("$user->name membuat event baru!", [
             'user_id' => $user->id,
             'event_name' => $createNewEvent->title,
@@ -88,8 +96,7 @@ class EventService implements IEventService
                 );
             };
 
-            $totalParticipants = $event->participants()->count();
-            if ($totalParticipants >= $event->max_capacity){
+            if ($event->available_slots == 0){
                 throw new EventException(
                     message: "Event quota is full",
                     reason: "Quota limit reached",
@@ -100,6 +107,8 @@ class EventService implements IEventService
             $user->registeredEvents()->attach($event->id, [
                 'ticket_code' => $ticketCode,
             ]);
+
+            $event->decrement('available_slots');
 
             return $user->registeredEvents()->where('event_id', $event->id)->first();
         });

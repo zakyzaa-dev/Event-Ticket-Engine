@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
-#[Fillable(['title', 'slug', 'description', 'max_capacity', 'allowed_domains'])]
+#[Fillable(['title', 'slug', 'description', 'max_capacity', 'allowed_domains', 'available_slots'])]
 class Event extends Model
 {
     #[Override]

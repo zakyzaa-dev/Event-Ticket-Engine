@@ -35,6 +35,7 @@ class UserEventService implements IUserEventService
             );
         }
 
+        $event->increment('available_slots');
         $user->registeredEvents()->detach($event->id);
     }
 
